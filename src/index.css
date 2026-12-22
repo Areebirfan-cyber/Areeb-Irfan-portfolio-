@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg-primary: #05070B;
+  --color-bg-secondary: #0A1020;
+  --color-electric-blue: #1677FF;
+  --color-cyan-accent: #00D9FF;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #05070B;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #05070B;
+    color: #FFFFFF;
+    letter-spacing: 0.008em;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00D9FF;
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle slow ambient grid background */
+.cyber-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(22, 119, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 119, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 10%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 10%, transparent 80%);
+}
+
+@keyframes subtleGridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(64px, 64px, 0);
+  }
+}
+
+.cyber-grid-animated {
+  animation: subtleGridDrift 28s linear infinite;
+}
+
+@keyframes ambientOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.ambient-orbit-slow {
+  animation: ambientOrbit 36s linear infinite;
+}
+
+.ambient-orbit-reverse {
+  animation: ambientOrbit 52s linear infinite reverse;
+}
+
+/* Subtle surface sheen on interactive cards */
+.glass-card-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 20, 38, 0.72) 0%,
+    rgba(7, 11, 20, 0.88) 100%
+  );
+  border: 1px solid rgba(148, 179, 224, 0.12);
+}
+
+.glass-card-surface:hover {
+  border-color: rgba(22, 119, 255, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cyber-grid-animated,
+  .ambient-orbit-slow,
+  .ambient-orbit-reverse {
+    animation: none !important;
+  }
+}
